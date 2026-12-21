@@ -1,0 +1,28 @@
+{
+  "name": "logthiscall",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@clerk/nextjs": "^7.5.19",
+    "@convex-dev/rate-limiter": "^0.3.2",
+    "@sentry/nextjs": "^10.69.0",
+    "@xdevplatform/xdk": "^0.6.6",
+    "convex": "^1.31.0",
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "playwright-core": "^1.61.1",
+    "typescript": "~5.9.2"
+  }
+}

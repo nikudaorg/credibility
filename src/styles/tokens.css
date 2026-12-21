@@ -1,0 +1,102 @@
+/* ---------------------------------------------------------------------------
+   Design tokens — "The Museum Wall Label"
+   Quiet neutrals carry structure. One deep amber seal, spent only where the
+   platform is certifying something (The Single Seal Rule).
+--------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light dark;
+
+  /* -- Typography ---------------------------------------------------------- */
+  --font-display: var(--font-serif, Georgia), Georgia, 'Times New Roman', serif;
+  --font-body: var(--font-sans, sans-serif), -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, monospace;
+
+  /* Modular scale, ~1.25 ratio. Display is fluid; UI sizes are fixed. */
+  --text-display: clamp(2rem, 1.35rem + 2.6vw, 3rem);
+  --text-headline: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);
+  --text-title: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+
+  --leading-display: 1.12;
+  --leading-headline: 1.2;
+  --leading-body: 1.6;
+
+  --tracking-label: 0.08em;
+
+  /* -- Spacing (4pt base) --------------------------------------------------- */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+
+  /* -- Layout ---------------------------------------------------------------- */
+  --measure: 68ch;
+  --page-max: 68rem;
+  --doc-max: 46rem;
+  --page-pad: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* -- Color ------------------------------------------------------------------
+     Neutrals tinted faintly toward the seal's amber hue (chroma ≤ 0.015) so the
+     system coheres without ever reading as warm SaaS-cream. */
+  --bg: light-dark(oklch(0.993 0.002 80), oklch(0.168 0.005 80));
+  --surface: light-dark(oklch(0.968 0.004 80), oklch(0.205 0.006 80));
+  --surface-raised: light-dark(oklch(1 0 0), oklch(0.24 0.007 80));
+
+  --ink: light-dark(oklch(0.215 0.012 75), oklch(0.925 0.005 85));
+  --ink-secondary: light-dark(oklch(0.34 0.013 76), oklch(0.815 0.007 84));
+  --muted: light-dark(oklch(0.45 0.015 78), oklch(0.705 0.009 82));
+
+  --rule: light-dark(oklch(0.875 0.006 80), oklch(0.3 0.007 80));
+  --rule-strong: light-dark(oklch(0.68 0.01 80), oklch(0.44 0.008 80));
+
+  /* The Seal — certification only: confirmed cases, verified protocol links,
+     authenticated author actions. Never decoration, never hover states. */
+  --seal: light-dark(oklch(0.545 0.115 75), oklch(0.79 0.112 80));
+  --seal-tint: light-dark(oklch(0.965 0.022 85), oklch(0.235 0.028 80));
+
+  /* Author stance — the author has not endorsed this reading.
+     A muted rose, held deliberately below the resolution reds: hue 28 sits
+     just off --state-not-met (33) so the two read as related without this
+     one looking like a verdict, and the chroma is roughly a third of it so
+     the surface is a wash rather than a badge. Warm, so it coheres with
+     neutrals tinted toward the seal; a cool blue was tried first and fought
+     them while reading as a generic product notice. Never the seal itself,
+     which certifies — this is the absence of certification. If this ever
+     starts looking like an alert, the chroma has crept. */
+  --stance: light-dark(oklch(0.47 0.075 28), oklch(0.78 0.075 28));
+  --stance-muted: light-dark(oklch(0.55 0.04 28), oklch(0.68 0.04 28));
+  --stance-tint: light-dark(oklch(0.972 0.012 28), oklch(0.235 0.022 28));
+  --stance-rule: light-dark(oklch(0.85 0.035 28), oklch(0.4 0.035 28));
+
+  /* Resolution states — muted, procedural; never alarm styling. */
+  --state-met: light-dark(oklch(0.47 0.09 155), oklch(0.79 0.1 155));
+  --state-not-met: light-dark(oklch(0.47 0.095 33), oklch(0.77 0.09 33));
+
+  /* Interaction */
+  --link-underline: color-mix(in oklch, var(--ink) 36%, transparent);
+  --focus-ring: var(--ink);
+  --hover-wash: color-mix(in oklch, var(--ink) 4%, transparent);
+
+  /* Elevation — flat by default; shadow exists only for true overlays. */
+  --shadow-overlay: 0 8px 28px oklch(0.2 0.01 80 / 0.16);
+
+  /* Semantic z-scale */
+  --z-sticky: 10;
+  --z-overlay: 20;
+  --z-toast: 30;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

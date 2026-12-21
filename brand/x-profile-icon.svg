@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Log this call — X profile icon</title>
+  <desc id="desc">Two quotation marks inside an open rectangular frame on a transparent background.</desc>
+
+  <g fill="#a3720a" stroke="#a3720a">
+    <path
+      d="M 419 340 H 291 V 651 H 724 V 500"
+      fill="none"
+      stroke-width="26"
+      stroke-linecap="square"
+      stroke-linejoin="miter"/>
+
+    <path d="M 435 542 V 478 C 435 456 453 438 475 438 H 496 V 500 H 477 C 477 523 459 542 435 542 Z" stroke="none"/>
+    <path d="M 519 542 V 478 C 519 456 537 438 559 438 H 580 V 500 H 561 C 561 523 543 542 519 542 Z" stroke="none"/>
+  </g>
+</svg>

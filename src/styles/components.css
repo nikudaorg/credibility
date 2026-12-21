@@ -1,0 +1,1482 @@
+/* ---------------------------------------------------------------------------
+   Components — tags, register rows, label panels, timeline, notices.
+--------------------------------------------------------------------------- */
+
+/* -- Status tags: quiet outline pills; state carried by label + hue. --------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.tag--met {
+  color: var(--state-met);
+  border-color: color-mix(in oklch, var(--state-met) 55%, transparent);
+}
+
+.tag--not-met {
+  color: var(--state-not-met);
+  border-color: color-mix(in oklch, var(--state-not-met) 55%, transparent);
+}
+
+.tag--muted {
+  color: var(--muted);
+  border-color: var(--rule);
+}
+
+/* Confirmed: the one place the seal appears on a tag. */
+.tag--sealed {
+  color: var(--seal);
+  border-color: color-mix(in oklch, var(--seal) 55%, transparent);
+  background: var(--seal-tint);
+}
+
+.seal-mark {
+  flex: none;
+  width: 0.875em;
+  height: 0.875em;
+}
+
+/* -- Case register: a docket, not a card grid. -------------------------------- */
+.register {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.register__row {
+  border-bottom: 1px solid var(--rule);
+}
+
+.register__link {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  gap: var(--space-md) var(--space-lg);
+  align-items: baseline;
+  padding: var(--space-md) var(--space-xs);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 140ms ease-out;
+}
+
+.register__link:hover {
+  background: var(--hover-wash);
+}
+
+.register__id {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.register__main {
+  min-width: 0;
+}
+
+.register__title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 540;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+.register__link:hover .register__title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.register__meta {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-small);
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem var(--space-sm);
+}
+
+.register__meta .u-num {
+  white-space: nowrap;
+}
+
+.register__tags {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  justify-self: end;
+}
+
+@media (max-width: 720px) {
+  .register__link {
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+    padding-block: var(--space-md);
+  }
+
+  .register__tags {
+    justify-self: start;
+  }
+}
+
+/* -- Notices: procedural, bordered, never alarm-styled. -------------------------- */
+.notice {
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  padding: var(--space-lg);
+}
+
+.notice__label {
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: var(--space-xs);
+}
+
+.notice p {
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.notice p + p {
+  margin-top: var(--space-xs);
+}
+
+/* Quiet placeholder shown while a record loads. */
+.loading {
+  padding-block: var(--space-3xl);
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+/* -- Author comment: the author's post, replying to the case. --------------------- */
+.author-post {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: var(--space-sm) var(--space-md);
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  padding: var(--space-lg);
+}
+
+.author-post__avatar {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-secondary);
+  font-size: var(--text-small);
+  font-weight: 620;
+  letter-spacing: 0.02em;
+}
+
+.author-post__main {
+  min-width: 0;
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.author-post__byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.author-post__name {
+  font-size: var(--text-body);
+  font-weight: 620;
+  color: var(--ink);
+}
+
+.author-post__context {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.author-post__body {
+  margin-top: var(--space-2xs);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: var(--measure);
+}
+
+.author-post__badge {
+  margin-top: var(--space-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--seal);
+}
+
+@media (max-width: 480px) {
+  .author-post {
+    grid-template-columns: 1fr;
+  }
+
+  .author-post__avatar {
+    display: none;
+  }
+}
+
+/* -- X thread example: a fabricated illustration of the bot flow. ---------------- */
+.x-thread-figure {
+  margin: 0;
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.x-thread-figure__label {
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.x-thread {
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.x-post {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-sm) var(--space-md);
+  padding: var(--space-md);
+}
+
+.x-post + .x-post {
+  border-top: 1px solid var(--rule);
+}
+
+/* The connecting rail behind the avatars, drawn per-post so adjacent
+   segments meet exactly at the shared border between posts. */
+.x-post::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--space-md) + 1.375rem);
+  width: 2px;
+  background: var(--rule-strong);
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+.x-post--start::before {
+  top: 2.375rem;
+  bottom: 0;
+}
+
+.x-post--middle::before {
+  top: 0;
+  bottom: 0;
+}
+
+.x-post--end::before {
+  top: 0;
+  height: 2.375rem;
+}
+
+.x-post__avatar {
+  position: relative;
+  z-index: 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-secondary);
+  font-size: var(--text-small);
+  font-weight: 620;
+  letter-spacing: 0.02em;
+}
+
+.x-post__avatar--bot {
+  background: var(--seal-tint);
+  border-color: var(--seal);
+  color: var(--seal);
+}
+
+.x-post__bot-glyph {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.x-post__main {
+  min-width: 0;
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.x-post__byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: var(--text-small);
+}
+
+.x-post__name {
+  font-weight: 620;
+  color: var(--ink);
+}
+
+.x-post__handle {
+  color: var(--muted);
+}
+
+.x-post__handle a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.x-post__context {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.x-post__body {
+  font-size: var(--text-small);
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.x-post__mention {
+  color: var(--seal);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* -- Author response: stance line, optionally joined to the comment. ---------------
+   The line and the comment are one card when both exist — the stance states
+   the fact, the comment carries the reasons, and separating them into two
+   bordered blocks made the page repeat itself. No alarm colour on a dispute:
+   the author disagreeing is information, not an incident. --------------------- */
+.author-response {
+  display: grid;
+}
+
+.stance-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs);
+  /* base.css caps every <p> at the reading measure. This one is a status bar,
+     not prose — capped, it sits narrower than the comment it heads. */
+  max-width: none;
+  border: 1px solid var(--stance-rule);
+  border-radius: 8px;
+  background: var(--stance-tint);
+  padding: var(--space-sm) var(--space-lg);
+  font-size: var(--text-small);
+  color: var(--stance-muted);
+}
+
+.stance-note__label {
+  font-weight: 620;
+  color: var(--stance);
+}
+
+/* Secondary text on a tinted surface is tinted from that hue, not grey —
+   grey on a colour reads as a rendering mistake. */
+.stance-note__detail {
+  color: var(--stance-muted);
+}
+
+.stance-note a {
+  color: var(--stance);
+  text-decoration-color: color-mix(in oklch, var(--stance) 40%, transparent);
+}
+
+.stance-note a:hover {
+  text-decoration-color: currentColor;
+}
+
+.author-response--joined .stance-note {
+  border-bottom: none;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.author-response--joined .author-post {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* -- Author panel: the verified author's controls. ---------------------------------
+   Settings, not a form. The stance saves on change and the comment edits in
+   place, so nothing here carries a submit button except the one that commits
+   text the author is still typing. --------------------------------------------- */
+.author-panel {
+  border: 1px solid var(--rule-strong);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+}
+
+.author-panel__head {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.author-panel__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-title);
+}
+
+.author-panel__heading .seal-mark {
+  color: var(--seal);
+  width: 1rem;
+  height: 1rem;
+}
+
+.author-panel__note {
+  font-size: var(--text-small);
+  color: var(--muted);
+  max-width: var(--measure);
+}
+
+.author-panel__field {
+  display: grid;
+  gap: var(--space-xs);
+  justify-items: start;
+  width: 100%;
+  max-width: var(--measure);
+}
+
+.author-panel__label {
+  font-size: var(--text-small);
+  font-weight: 560;
+  color: var(--ink-secondary);
+}
+
+.author-panel__hint {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.author-panel__contact {
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-md);
+  width: 100%;
+  max-width: var(--measure);
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+/* -- Author invite: the footer line for an author who hasn't answered. -------------
+   Quiet by construction. It carries no rule, no panel and no button, because
+   the only thing separating an invitation to respond from a demand for one is
+   how loudly it is put. The handle is the one word raised out of the muted
+   line — it is the address, and the reader is scanning for their own name. */
+.author-invite {
+  margin-top: var(--space-xl);
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.author-invite__handle {
+  color: var(--ink-secondary);
+  font-weight: 560;
+}
+
+/* A link in everything but element: it opens the sign-in dialog instead of
+   navigating, so it takes base.css's anchor treatment rather than a button's. */
+.author-invite__signin {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  transition: text-decoration-color 140ms ease-out;
+}
+
+.author-invite__signin:hover {
+  text-decoration-color: var(--ink);
+}
+
+/* -- Disclosure + form pattern. -----------------------------------------------------
+   Named for the author panel, which no longer uses it: the admin queue, the
+   account page, and the evidence form all do. Kept under the original name
+   rather than renamed, because the class is load-bearing in three files and a
+   rename is a bigger change than the misnomer costs. ---------------------------- */
+.author-panel__details {
+  width: 100%;
+  max-width: var(--measure);
+}
+
+.author-panel__details summary {
+  cursor: pointer;
+  font-size: var(--text-small);
+  font-weight: 560;
+  color: var(--ink-secondary);
+  padding-block: var(--space-2xs);
+}
+
+.author-panel__details summary:hover {
+  color: var(--ink);
+}
+
+.author-panel__form {
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: start;
+  padding-top: var(--space-sm);
+}
+
+.author-panel__form .field__textarea {
+  width: 100%;
+}
+
+.author-panel__done {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--seal);
+}
+
+/* -- Stance: one setting with three positions. ------------------------------------
+   Only the confirmed position takes the seal colour — it is the one where the
+   author is vouching for something. Rejected stays in the neutral palette on
+   purpose: an alarm colour would make the author's disagreement the loudest
+   thing on the page. ------------------------------------------------------------ */
+.stance {
+  display: inline-grid;
+  grid-auto-flow: column;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.stance__option {
+  display: block;
+}
+
+.stance__option + .stance__option {
+  border-left: 1px solid var(--rule);
+}
+
+.stance__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stance__face {
+  display: block;
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease-out,
+    color 140ms ease-out;
+}
+
+.stance__option:hover .stance__face {
+  color: var(--ink);
+  background: var(--hover-wash);
+}
+
+/* --surface, not --surface-raised: raised is pure white in light mode, which
+   is invisible against the near-white panel and leaves selection carried by
+   font weight alone. --surface reads as a filled chip in both schemes. */
+.stance__input:checked + .stance__face {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.stance__option--sealed .stance__input:checked + .stance__face {
+  background: var(--seal-tint);
+  color: var(--seal);
+}
+
+.stance__input:focus-visible + .stance__face {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.stance__input:disabled + .stance__face {
+  cursor: default;
+}
+
+/* -- Official comment, edited in place. -------------------------------------------- */
+.comment-edit {
+  width: 100%;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.comment-edit--resting {
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: var(--space-md);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: var(--space-md);
+}
+
+.comment-edit__text {
+  font-size: var(--text-small);
+  color: var(--ink);
+}
+
+.comment-edit__text--empty {
+  color: var(--muted);
+}
+
+.comment-edit__input {
+  width: 100%;
+}
+
+.comment-edit__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.comment-edit__cancel {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: var(--text-small);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 140ms ease-out;
+}
+
+.comment-edit__cancel:hover {
+  color: var(--ink);
+}
+
+/* Pushed to the far end of the row, away from Save. Same quiet treatment as
+   Cancel rather than a warning colour: withdrawing your own comment is not a
+   dangerous act, and the archive's findings are unaffected by it. */
+.comment-edit__delete {
+  margin-left: auto;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: var(--text-small);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 140ms ease-out;
+}
+
+.comment-edit__delete:hover {
+  color: var(--ink);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 140ms ease-out,
+    border-color 140ms ease-out;
+}
+
+.icon-btn:hover {
+  color: var(--ink);
+  border-color: var(--rule);
+}
+
+.icon-btn__glyph {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* -- InfoTip: an explanation that waits to be asked for. ---------------------------- */
+.infotip {
+  position: relative;
+  display: inline-flex;
+}
+
+.infotip__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  /* Its own size and tracking: the kicker is uppercase with wide tracking,
+     which would push the glyph off the centre of its circle. */
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  cursor: help;
+  transition:
+    color 140ms ease-out,
+    border-color 140ms ease-out;
+}
+
+.infotip__trigger:hover,
+.infotip__trigger[aria-expanded='true'] {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.infotip__bubble {
+  position: absolute;
+  top: calc(100% + var(--space-2xs));
+  left: 0;
+  z-index: 20;
+  width: max-content;
+  max-width: min(24rem, calc(100vw - 3rem));
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-overlay);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: none;
+  color: var(--ink-secondary);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 140ms ease-out,
+    visibility 140ms;
+}
+
+.infotip__bubble[data-open] {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Bridges the gap between the mark and the bubble.
+   The bubble is offset below the trigger, and that offset is a dead strip the
+   pointer has to cross to reach the text — over the panel behind, not over the
+   tip. Crossing it registers as leaving, so the bubble closed just as you
+   reached for it. This pseudo-element belongs to the bubble, so the pointer is
+   still inside the tip the whole way across. It spans only the gap, which sits
+   below the trigger, so it covers nothing clickable; when the bubble is hidden
+   it takes no pointer events either. */
+.infotip__bubble::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: var(--space-2xs);
+}
+
+/* Near the right edge the bubble would run off; anchor it to the right there. */
+@media (max-width: 40rem) {
+  .infotip__bubble {
+    left: auto;
+    right: 0;
+  }
+}
+
+/* -- Review diff: what a person changed in the models' draft --------------------
+   One-sided by necessity — the removed side is unreviewed model prose and does
+   not go on a public page — so the marks have to carry the asymmetry: added
+   text is shown, removed text is only ever located.
+
+   The two hues are the resolution states' own, not new ones. They are already
+   the muted, procedural pair this system uses for met/not-met, which keeps the
+   diff from reading as alarm styling, and keeps the amber seal untouched. */
+.review-edit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs) var(--space-md);
+  margin: 0;
+  font-size: var(--text-small);
+}
+
+.review-edit__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs) var(--space-md);
+  margin: 0;
+}
+
+.review-edit__state {
+  color: var(--ink-secondary);
+}
+
+.review-edit__toggle {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 560;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 140ms ease-out;
+}
+
+.review-edit__toggle:hover {
+  text-decoration-color: currentColor;
+}
+
+.diff-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  width: 100%;
+  margin: var(--space-sm) 0 0;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-label);
+  color: var(--muted);
+}
+
+.diff-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+/* Added text. Underlined as well as tinted, so the mark survives a reader who
+   cannot separate the two hues — the tint alone would carry it for nobody. */
+.diff__added {
+  color: var(--state-met);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklch, var(--state-met) 45%, transparent);
+  text-underline-offset: 0.18em;
+  background: color-mix(in oklch, var(--state-met) 7%, transparent);
+  border-radius: 2px;
+}
+
+/* The wash is sized for body copy. At headline size the same 7% becomes a
+   block of highlighter across the masthead serif, so the display type keeps
+   the tint and the underline and drops the fill. */
+.case-head h1 .diff__added {
+  background: none;
+}
+
+/* The cut. Content-free by construction (convex/lib/diff.ts): it says a
+   removal happened here and nothing else — not what, not how much, not how
+   many. Sized down and nudged up so it reads as a mark in the text rather
+   than as a word of it. */
+.diff__cut {
+  color: var(--state-not-met);
+  /* Larger than the text it interrupts, not smaller. The mark is the only
+     evidence that anything was removed at all — shrunk to a superscript it
+     read as punctuation and was missed. */
+  font-size: 1.15em;
+  line-height: 1;
+  vertical-align: -0.06em;
+  padding-inline: 0.12em;
+  cursor: help;
+}
+
+.diff__dropped {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* -- A value review substituted: old, the arrow, new. --------------------------
+   Both sides shown, unlike the prose. A date and a four-value classification
+   are parameters of a reading rather than a reading, so naming the one the
+   models proposed describes our procedure, not the author. */
+.value-change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.value-change__from {
+  color: var(--state-not-met);
+  text-decoration-thickness: 1px;
+}
+
+.value-change__to {
+  color: var(--state-met);
+  text-decoration: none;
+  font-weight: 560;
+}
+
+/* The arrow is drawn rather than typed, because it has to be long enough to
+   carry its own label — a bare → with "moderated to" floating beside it reads
+   as two separate marks. */
+.value-change__arrow {
+  position: relative;
+  flex: none;
+  width: 7.5rem;
+  height: 1px;
+  background: var(--rule-strong);
+}
+
+.value-change__arrow::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-top: 1px solid var(--rule-strong);
+  border-right: 1px solid var(--rule-strong);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.value-change__label {
+  position: absolute;
+  left: 50%;
+  bottom: 0.25rem;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 32rem) {
+  .value-change__arrow {
+    width: 5rem;
+  }
+}
+
+/* -- Modal: the platform dialog, dressed as a wall label. -----------------------
+   `<dialog>` carries the behaviour (focus trap, inert page, Escape, backdrop);
+   everything here is surface. Shadow is allowed by the Flat-By-Default Rule
+   only for a true overlay, and this is one. */
+.modal {
+  padding: 0;
+  /* Restated, not inherited: the global `* { margin: 0 }` in base.css strips
+     the UA's `margin: auto` on <dialog>, which is what centres a modal — the
+     dialog lands in the top-left corner without this. */
+  margin: auto;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  max-width: min(34rem, calc(100vw - 2 * var(--page-pad)));
+  width: 100%;
+  /* A long form scrolls inside the dialog rather than off the viewport. */
+  max-height: calc(100dvh - 2 * var(--page-pad));
+  overflow-y: auto;
+  box-shadow: var(--shadow-overlay);
+}
+
+.modal::backdrop {
+  background: oklch(0.2 0.01 80 / 0.45);
+}
+
+.modal__panel {
+  padding: var(--space-lg);
+}
+
+.modal__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--rule);
+}
+
+.modal__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 540;
+}
+
+.modal__close {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface-raised);
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: var(--text-body);
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 140ms ease-out, color 140ms ease-out;
+}
+
+.modal__close:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+/* -- The case-history board -------------------------------------------------------
+   A pannable rail rather than a stacked list, framed as an embedded object: it
+   has its own edge, its own surface, and its own controls, so it reads as a
+   figure the page contains rather than as more page. The grid belongs to that
+   surface and moves with the content.
+
+   Flat, per the Flat-By-Default Rule — the frame and the grid do the
+   separating, not shadow. The one colored mark is the seal on an authenticated
+   author action, which is a certification and therefore allowed it. */
+.board {
+  margin: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.board__viewport {
+  position: relative;
+  /* Tall enough that a four-line card clears the rail in both directions —
+     the cards hang off a centre line, so the frame has to fit two of them. */
+  height: 32rem;
+  overflow: hidden;
+  cursor: grab;
+  /* pan-y, not none: a touch drag across the board pans it, and a touch drag
+     down the page still scrolls the page rather than being trapped here. */
+  touch-action: pan-y;
+  /* Nothing on the surface is selectable — a drag across the grid moves the
+     board, and a browser text-selection started underneath it would fight the
+     pan and leave a smear of highlighted labels behind. The cards opt back in
+     below, because their prose is the one thing here worth copying. */
+  user-select: none;
+  -webkit-user-select: none;
+  /* A single hairline cell. Its size and position are set from the animation
+     frame, so the grid pans and scales with the content rather than sitting
+     over it like a texture. */
+  background-image:
+    linear-gradient(to right, var(--rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+}
+
+/* Bound to the drag's own state rather than :active, which stays on while a
+   text selection is being dragged inside a card. */
+.board__viewport[data-panning] {
+  cursor: grabbing;
+}
+
+.board__viewport:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.board__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  /* Painted directly from the animation frame; no CSS transition, or the
+     easing would fight the interpolation that produces the motion. */
+  will-change: transform;
+}
+
+.board__track {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 32rem;
+  padding-inline: 3.5rem;
+  margin: 0;
+  list-style: none;
+}
+
+/* The rail itself. */
+.board__track::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.board__node {
+  position: relative;
+  flex: none;
+  width: 17rem;
+}
+
+/* The stem, from the rail up or down to the card. */
+.board__node::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 2.1rem;
+  background: var(--rule-strong);
+}
+
+.board__node[data-side='above']::before {
+  bottom: 50%;
+}
+
+.board__node[data-side='below']::before {
+  top: 50%;
+}
+
+.board__mark {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+/* The stages that change what the record says are filled; the ones that only
+   move it along stay open. A reader scanning the rail sees the shape of the
+   case before reading a word of it. */
+.board__node[data-kind='publication'] .board__mark,
+.board__node[data-kind='resolution'] .board__mark {
+  background: var(--ink);
+}
+
+.board__node[data-kind='status'] .board__mark {
+  border-color: var(--stance);
+  background: var(--stance-tint);
+}
+
+.board__when {
+  position: absolute;
+  left: 0.85rem;
+  margin: 0;
+  display: flex;
+  gap: var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.board__node[data-side='above'] .board__when {
+  top: calc(50% + 0.5rem);
+}
+
+.board__node[data-side='below'] .board__when {
+  bottom: calc(50% + 0.5rem);
+}
+
+.board__date {
+  color: var(--ink-secondary);
+}
+
+.board__card {
+  position: absolute;
+  left: 0;
+  width: 15.25rem;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface-raised);
+  /* The card is something to read, not to grab by — so it is the one region
+     that takes a text cursor and a text selection, and the one region a drag
+     does not start a pan from. */
+  cursor: auto;
+  user-select: text;
+  -webkit-user-select: text;
+  /* Bounded to its own half of the rail, and scrolling inside that.
+     Cards are positioned off the centre line, so their height is not in the
+     canvas's layout box and panning cannot reach past it — an unbounded card
+     would simply have its tail clipped by the viewport with no way to get to
+     it. The containing block is the node, whose height is the rail's. */
+  max-height: calc(50% - 2.2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* An expanded card grows over its neighbours rather than pushing the rail
+   around, so it has to sit above them. */
+.board__card[data-open] {
+  z-index: 3;
+}
+
+.board__node[data-side='above'] .board__card {
+  bottom: calc(50% + 2.1rem);
+}
+
+.board__node[data-side='below'] .board__card {
+  top: calc(50% + 2.1rem);
+}
+
+.board__actor {
+  margin: 0 0 var(--space-2xs);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.board__node[data-sealed] .board__actor {
+  color: var(--seal);
+}
+
+.board__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 560;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.board__detail {
+  margin: var(--space-2xs) 0 0;
+  font-size: var(--text-label);
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  white-space: pre-line;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+
+/* Unclamped; the card's own max-height is what keeps it on the board. */
+.board__card[data-open] .board__detail {
+  -webkit-line-clamp: none;
+  line-clamp: none;
+  overflow: visible;
+}
+
+.board__more {
+  margin-top: var(--space-2xs);
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: var(--text-label);
+  font-weight: 560;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 0.2em;
+}
+
+.board__more:hover {
+  color: var(--ink);
+}
+
+.board__links {
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-label);
+  line-height: 1.5;
+}
+
+/* The bar reads as the object's own chrome: a rule above it, quiet type, and
+   controls that never compete with the record. */
+.board__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-xs) var(--space-md);
+  border-top: 1px solid var(--rule);
+  background: var(--bg);
+  font-size: var(--text-label);
+  color: var(--muted);
+}
+
+.board__jump,
+.board__zoom {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* The bar's three groups: what this is, where to go, how close to look. */
+.board__jump {
+  margin-inline-start: auto;
+}
+
+.board__jump button,
+.board__zoom button {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface-raised);
+  color: var(--ink-secondary);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 140ms ease-out, color 140ms ease-out;
+}
+
+.board__jump button:hover,
+.board__zoom button:hover:not(:disabled) {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.board__zoom button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.board__level {
+  min-width: 2.75rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Narrow screens get a shorter rail; the cards keep their width, since making
+   them narrower would clamp every detail to a word or two. */
+@media (max-width: 40rem) {
+  .board__viewport,
+  .board__track {
+    height: 30rem;
+  }
+
+  .board__node {
+    width: 15rem;
+  }
+}
+
+/* -- Filter tabs ------------------------------------------------------------------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-lg);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.filters__tab {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: var(--space-xs) 0 var(--space-sm);
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 140ms ease-out;
+}
+
+.filters__tab:hover {
+  color: var(--ink);
+}
+
+.filters__tab[aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--ink);
+}
+
+.filters__count {
+  color: var(--muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  margin-inline-start: 0.3em;
+}
+
+/* -- Section headings with hairline lead-in ------------------------------------------ */
+.section {
+  margin-top: var(--space-3xl);
+}
+
+.section__heading {
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--rule-strong);
+  margin-bottom: var(--space-lg);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.section__aside {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+/* -- Empty state ---------------------------------------------------------------------- */
+.empty {
+  padding: var(--space-2xl) var(--space-md);
+  text-align: center;
+  border: 1px dashed var(--rule-strong);
+}
+
+.empty__title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 540;
+}
+
+.empty p {
+  margin-inline: auto;
+  margin-top: var(--space-xs);
+  font-size: var(--text-small);
+  color: var(--muted);
+}

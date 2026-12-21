@@ -1,0 +1,1593 @@
+/* ---------------------------------------------------------------------------
+   Pages — home, case, account, protocol, submit.
+--------------------------------------------------------------------------- */
+
+/* -- Home hero: statement left, specimen label right. -------------------------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-2xl) clamp(2rem, 6vw, 5rem);
+  align-items: center;
+  padding-block: var(--space-3xl) var(--space-xl);
+}
+
+.hero__lede {
+  margin-top: var(--space-lg);
+  font-size: var(--text-title);
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  max-width: 52ch;
+}
+
+.hero__actions {
+  margin-top: var(--space-xl);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md) var(--space-lg);
+}
+
+.hero__secondary {
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-block: var(--space-2xl);
+  }
+}
+
+/* -- Specimen: a case rendered as the museum wall label it is. ------------------ */
+.specimen {
+  margin: 0;
+}
+
+.specimen__panel {
+  border: 1px solid var(--rule-strong);
+  background: var(--surface-raised);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 140ms ease-out;
+}
+
+.specimen__panel:hover {
+  border-color: var(--ink);
+}
+
+.specimen__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.specimen__id {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.specimen__statement {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+
+.specimen__rows {
+  border-top: 1px solid var(--rule);
+  display: grid;
+}
+
+.specimen__row {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: var(--space-sm);
+  padding-block: var(--space-xs);
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--text-label);
+}
+
+.specimen__row dt {
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.specimen__row dd {
+  margin: 0;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.specimen__caption {
+  margin-top: var(--space-sm);
+  font-size: var(--text-small);
+  color: var(--muted);
+  font-style: italic;
+  font-family: var(--font-display);
+}
+
+.specimen__caption .specimen__fig {
+  font-style: normal;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  margin-inline-end: 0.5em;
+}
+
+/* -- Procedure docket: a real numbered sequence. --------------------------------- */
+.procedure {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.procedure__step {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 18rem) minmax(0, 1fr);
+  gap: var(--space-md) var(--space-lg);
+  padding-block: var(--space-lg);
+  border-bottom: 1px solid var(--rule);
+}
+
+.procedure__step::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--font-display);
+  font-size: var(--text-headline);
+  font-weight: 380;
+  line-height: 1.1;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.procedure__title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 560;
+  line-height: 1.3;
+}
+
+.procedure__detail {
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: var(--measure);
+}
+
+@media (max-width: 760px) {
+  .procedure__step {
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+
+  .procedure__detail {
+    grid-column: 2;
+  }
+}
+
+/* -- "What this record is not" ------------------------------------------------------ */
+.tenets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-xl);
+}
+
+.tenets__item {
+  border-top: 1px solid var(--rule-strong);
+  padding-top: var(--space-md);
+}
+
+.tenets__title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 560;
+}
+
+.tenets__item p {
+  margin-top: var(--space-xs);
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+/* -- Small aside note (e.g. "how is that different from prediction markets?") -------- */
+.aside-note {
+  max-inline-size: var(--measure);
+  border-inline-start: 2px solid var(--rule-strong);
+  padding-inline-start: var(--space-lg);
+}
+
+.aside-note__title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 560;
+}
+
+.aside-note__body {
+  margin-top: var(--space-xs);
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+/* -- Page intro (index pages) -------------------------------------------------------- */
+.page-head {
+  padding-block: var(--space-2xl) var(--space-xl);
+}
+
+.page-head__lede {
+  margin-top: var(--space-md);
+  font-size: var(--text-body);
+  color: var(--ink-secondary);
+  max-width: 62ch;
+}
+
+/* -- Case page ------------------------------------------------------------------------ */
+.case-head {
+  padding-block: var(--space-xl) 0;
+  display: grid;
+  gap: var(--space-md);
+}
+
+.case-head__back {
+  font-size: var(--text-small);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.case-head__back:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.case-head__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+}
+
+.case-head__id {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  margin-inline-end: var(--space-xs);
+}
+
+.case-head__source {
+  font-size: var(--text-small);
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.75rem;
+  align-items: baseline;
+}
+
+.case-body {
+  display: grid;
+  gap: var(--space-2xl);
+  padding-block: var(--space-xl) var(--space-2xl);
+}
+
+.case-section > h2 {
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--rule-strong);
+  margin-bottom: var(--space-lg);
+}
+
+.contact-note {
+  font-size: var(--text-small);
+  color: var(--muted);
+  max-width: var(--measure);
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-lg);
+}
+
+.contact-note .u-mono {
+  color: var(--ink-secondary);
+}
+
+/* -- The reading-room console: the case page. -------------------------
+   The case as a framed instrument rather than a document. An identity band,
+   the title, then two bays divided by a hairline gutter — the reading on the
+   left, the disposition on the right — and the record strip across the foot.
+   Nothing here scrolls inside itself: everything deeper is a routed stage
+   (criteria, evidence, history, review, record), entered from the thing it
+   explains and given the frame when it arrives.
+
+   The author's response sits above the frame rather than in it: their account
+   of their own statement is not a part of our reading of it, and nesting it
+   inside the instrument would say that it is. */
+.container--console {
+  max-width: calc(64rem + 2 * var(--page-pad));
+  padding-block: var(--space-md) var(--space-2xl);
+}
+
+.container--console > .author-response {
+  margin-bottom: var(--space-md);
+}
+
+.console {
+  border: 1px solid var(--rule-strong);
+  background: var(--bg);
+}
+
+/* The identity band: the instrument's own nameplate. */
+.console__band {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  flex-wrap: wrap;
+  padding: var(--space-xs) clamp(1rem, 2.2vw, 1.5rem);
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.console__back {
+  font-size: var(--text-small);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.console__back:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.console__id {
+  margin-inline-start: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.console__head {
+  padding: var(--space-md) clamp(1rem, 2.2vw, 1.5rem);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.console__title {
+  font-size: var(--text-headline);
+  line-height: var(--leading-headline);
+  max-width: 68ch;
+}
+
+.console__source {
+  font-size: var(--text-small);
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem var(--space-sm);
+  align-items: baseline;
+  max-width: none;
+}
+
+/* -- The bays ------------------------------------------------------------------- */
+.console__bays {
+  display: grid;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.bay {
+  padding: var(--space-md) clamp(1rem, 2.2vw, 1.5rem) var(--space-lg);
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+
+.bay--disposition {
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 761px) {
+  .console__bays {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+
+  .bay--disposition {
+    border-top: 0;
+    border-inline-start: 1px solid var(--rule);
+  }
+}
+
+.bay__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.bay__reading {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+  font-weight: 480;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  max-width: 56ch;
+}
+
+.bay__verdict {
+  margin: 0;
+}
+
+.bay__basis {
+  font-size: var(--text-small);
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.bay__scope {
+  color: var(--muted);
+}
+
+.bay__actions:empty {
+  display: none;
+}
+
+.bay__rules {
+  margin-top: var(--space-2xs);
+}
+
+/* -- Channels: the way into a stage. ------------------------------------------------
+   A run across the bay, not a button. Rules make it structural; the mark
+   steps toward the reader on hover, which is the only motion here. */
+.bay__channels {
+  display: grid;
+  margin-top: var(--space-2xs);
+  border-top: 1px solid var(--rule);
+}
+
+.bay-run {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--ink);
+  transition: background-color 140ms ease-out;
+}
+
+.bay-run:hover {
+  background: var(--hover-wash);
+}
+
+.bay-run:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.bay-run__label {
+  font-size: var(--text-small);
+  font-weight: 560;
+}
+
+.bay-run:hover .bay-run__label {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.bay-run__readout {
+  margin-inline-start: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--muted);
+}
+
+.bay-run__mark {
+  flex: none;
+  font-size: var(--text-small);
+  color: var(--muted);
+  transition: transform 140ms ease-out;
+}
+
+.bay-run:hover .bay-run__mark {
+  transform: translateX(2px);
+  color: var(--ink);
+}
+
+/* -- Readouts: the instrument's small fixed values. ---------------------------------- */
+.readouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  margin: 0;
+}
+
+.readouts--wide {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--rule);
+}
+
+.readouts__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+}
+
+.readouts__item dt {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.readouts__item dd {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* -- The record strip: the case's shape, always on, and the door to the board. ------- */
+.console__foot {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-md);
+  border-top: 1px solid var(--rule-strong);
+  background: var(--surface);
+}
+
+.strip {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  flex-wrap: wrap;
+  padding: var(--space-xs) clamp(1rem, 2.2vw, 1.5rem);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 140ms ease-out;
+}
+
+.strip:hover {
+  background: var(--hover-wash);
+}
+
+.strip:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.strip__label {
+  flex: none;
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* The steps on one line, in the board's own grammar: filled where the
+   case's substance changed, open where it only moved along. */
+.strip__track {
+  flex: 1 1 6rem;
+  min-width: 4rem;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 1px;
+  background: var(--rule-strong);
+  justify-content: space-between;
+}
+
+.strip__mark {
+  width: 0.4rem;
+  height: 0.4rem;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.strip__mark[data-kind='publication'],
+.strip__mark[data-kind='resolution'] {
+  background: var(--ink);
+}
+
+.strip__mark[data-kind='status'] {
+  border-color: var(--stance);
+  background: var(--stance-tint);
+}
+
+.strip__mark[data-sealed] {
+  border-color: var(--seal);
+  background: var(--seal-tint);
+}
+
+.strip__readout {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--muted);
+}
+
+.strip__count {
+  color: var(--ink-secondary);
+}
+
+.strip__mark-open {
+  flex: none;
+  color: var(--muted);
+  transition: transform 140ms ease-out;
+}
+
+.strip:hover .strip__mark-open {
+  transform: translateX(2px);
+  color: var(--ink);
+}
+
+.console__aside {
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding-inline: clamp(1rem, 2.2vw, 1.5rem);
+  border-inline-start: 1px solid var(--rule);
+  font-size: var(--text-label);
+  color: var(--muted);
+  text-decoration: none;
+  transition: background-color 140ms ease-out, color 140ms ease-out;
+}
+
+.console__aside:hover {
+  background: var(--hover-wash);
+  color: var(--ink);
+}
+
+.console__contact {
+  margin-top: var(--space-lg);
+  color: var(--muted);
+}
+
+/* -- The console compacted, while a stage holds the frame. --------------------------- */
+.console--band .console__band-title {
+  margin: 0;
+  padding: var(--space-xs) clamp(1rem, 2.2vw, 1.5rem) var(--space-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 560;
+  line-height: 1.25;
+  max-width: none;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* -- Stages: each a routed destination with its own instrument. ---------------------
+   They arrive rather than appear — a single near-silent rise, once, on the
+   frame as a whole, which the global reduced-motion rule collapses. */
+.stage {
+  margin-top: var(--space-sm);
+  border: 1px solid var(--rule-strong);
+  background: var(--bg);
+  animation: stage-rise 140ms ease-out both;
+}
+
+@keyframes stage-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.stage__bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-xs) clamp(1rem, 2.2vw, 1.5rem);
+  border-bottom: 1px solid var(--rule-strong);
+  background: var(--surface);
+}
+
+.stage__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.stage__close {
+  font-size: var(--text-label);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.stage__close:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.stage__lede {
+  padding: var(--space-md) clamp(1rem, 2.2vw, 1.5rem) 0;
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: var(--measure);
+}
+
+.stage__body {
+  padding: var(--space-md) clamp(1rem, 2.2vw, 1.5rem) var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* -- Criteria stage: a specification sheet. ------------------------------------------
+   Each condition numbered and standing alone, because each one is a separate
+   test the record commits to in advance. */
+.sheet {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.sheet__row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: baseline;
+  padding-block: var(--space-sm);
+  border-bottom: 1px solid var(--rule);
+}
+
+.sheet__ordinal {
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet__text {
+  font-size: var(--text-body);
+  line-height: 1.6;
+  max-width: var(--measure);
+}
+
+/* -- Evidence stage: the balance. -----------------------------------------------------
+   Two sides meeting at a rule, with the count set large enough to read as a
+   weight. Neither side is coloured: the finding is the tag beneath them. */
+.balance {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 761px) {
+  .balance {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .balance__side[data-side='contradictory'] {
+    border-inline-start: 1px solid var(--rule-strong);
+    padding-inline-start: var(--space-lg);
+  }
+
+  .balance__side[data-side='supporting'] {
+    padding-inline-end: var(--space-lg);
+  }
+}
+
+.balance__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--rule);
+}
+
+.balance__count {
+  font-family: var(--font-mono);
+  font-size: var(--text-headline);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.balance__heading {
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.balance__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.balance__item {
+  padding-block: var(--space-sm);
+  border-bottom: 1px solid var(--rule);
+}
+
+.balance__title {
+  font-size: var(--text-small);
+  font-weight: 560;
+}
+
+.balance__source,
+.balance__empty {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-label);
+  color: var(--muted);
+}
+
+.balance__empty {
+  padding-block: var(--space-sm);
+}
+
+.balance__foot {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-xs);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--rule-strong);
+}
+
+/* -- Review stage: a proof galley. ----------------------------------------------------
+   The changed text with its marginal note beside it, the way a corrected
+   proof carries the correction in the margin rather than in the line. */
+.galley {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.galley__block {
+  display: grid;
+  gap: var(--space-2xs);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--rule);
+}
+
+.galley__note {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--muted);
+}
+
+.galley__text {
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
+  color: var(--ink);
+  max-width: var(--measure);
+}
+
+.galley__text--display {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  line-height: 1.35;
+}
+
+.galley__list {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  display: grid;
+  gap: var(--space-2xs);
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
+  max-width: var(--measure);
+}
+
+@media (min-width: 761px) {
+  .galley__block {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: var(--space-lg);
+    align-items: baseline;
+  }
+
+  .galley__note {
+    text-align: right;
+  }
+}
+
+/* -- Record stage: the accession card. -------------------------------------------------
+   Dates and identifiers are the whole content, so the values are mono and
+   ruled into a register that reads down the column. Flat, like the rest of
+   the system: the rules separate, and nothing here is a filled card. */
+.accession {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.accession__row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: var(--space-md);
+  padding-block: var(--space-xs);
+  border-bottom: 1px solid var(--rule);
+}
+
+.accession__row dt {
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 0.15rem;
+}
+
+/* Sans by default: the researcher line and the rules link are sentences, and
+   mono on a sentence is a costume. The figures opt in — see The Tabular
+   Rule — and are the reason this register aligns down the column. */
+.accession__row dd {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.accession__row dd[data-figure] {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .accession__row {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xs);
+  }
+
+  /* The strip's arrow drops to a row of its own once the dates take a full
+     line; the whole strip is the link, so the mark is not load-bearing. */
+  .strip__mark-open {
+    display: none;
+  }
+
+  /* The foot stacks: side by side, the strip's dates and the aside squeeze
+     each other into two broken columns. */
+  .console__foot {
+    display: grid;
+  }
+
+  .strip {
+    gap: var(--space-xs) var(--space-sm);
+  }
+
+  .strip__readout {
+    flex-basis: 100%;
+    gap: var(--space-md);
+  }
+
+  .console__aside {
+    border-inline-start: 0;
+    border-top: 1px solid var(--rule);
+    padding-block: var(--space-xs);
+  }
+
+  .sheet__row {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: var(--space-sm);
+  }
+}
+
+/* -- Account page ------------------------------------------------------------------------ */
+.account-head {
+  padding-block: var(--space-2xl) var(--space-xl);
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.account-head__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.account-head__handle {
+  font-size: var(--text-body);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  letter-spacing: 0.01em;
+}
+
+.account-head__verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--seal);
+}
+
+.account-head__meta {
+  font-size: var(--text-small);
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem var(--space-md);
+}
+
+.account-disclaimer {
+  font-size: var(--text-small);
+  color: var(--muted);
+  max-width: var(--measure);
+  padding: var(--space-sm) 0 0;
+}
+
+/* -- How it works page ------------------------------------------------------------------------ */
+.rules {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+.rules__section {
+  border-top: 1px solid var(--rule-strong);
+  padding-top: var(--space-lg);
+}
+
+.rules__heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.rules__num {
+  font-weight: 380;
+  color: var(--muted);
+  font-size: var(--text-title);
+}
+
+.rules__body {
+  margin-top: var(--space-sm);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: var(--measure);
+}
+
+.protocol-sections {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.protocol-sections__item {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 16rem) minmax(0, 1fr);
+  gap: var(--space-sm) var(--space-lg);
+  padding-block: var(--space-md);
+  border-bottom: 1px solid var(--rule);
+}
+
+.protocol-sections__num {
+  font-family: var(--font-display);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.protocol-sections__name {
+  font-weight: 560;
+}
+
+.protocol-sections__summary {
+  font-size: var(--text-small);
+  color: var(--ink-secondary);
+  max-width: var(--measure);
+}
+
+@media (max-width: 760px) {
+  .protocol-sections__item {
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+
+  .protocol-sections__summary {
+    grid-column: 2;
+  }
+}
+
+.version-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.version-list__item {
+  display: grid;
+  grid-template-columns: 6rem 8.5rem minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: baseline;
+  padding-block: var(--space-sm);
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--text-small);
+}
+
+.version-list__version {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.version-list__current {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.version-list__date {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.version-list__note {
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 560px) {
+  .version-list__item {
+    grid-template-columns: 6rem 1fr;
+  }
+
+  .version-list__note {
+    grid-column: 1 / -1;
+  }
+}
+
+/* -- Submit page -------------------------------------------------------------------------------- */
+.channels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.channel {
+  border-top: 1px solid var(--rule-strong);
+  padding-top: var(--space-md);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.channel > p {
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.submit-form {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+}
+
+/* -- Review queue (moderators) ------------------------------------------------------------------ */
+.admin-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.admin-list__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-md) var(--space-lg);
+  padding-block: var(--space-md);
+  border-bottom: 1px solid var(--rule);
+}
+
+.admin-list__title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 540;
+}
+
+.admin-list__title a {
+  text-decoration: none;
+}
+
+.admin-list__title a:hover {
+  text-decoration: underline;
+}
+
+.admin-list__meta {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-small);
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem var(--space-sm);
+}
+
+.admin-list__context {
+  margin-top: var(--space-xs);
+  font-size: var(--text-small);
+  color: var(--ink-secondary);
+  max-width: var(--measure);
+}
+
+.admin-list__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-xs);
+}
+
+.admin-list__hint {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* -- A panel run in flight --------------------------------------------------------
+   State feedback, which is the one thing motion is for here. The bar is an
+   indeterminate hairline rather than a spinner or a percentage: the run has no
+   measurable progress to report, and inventing one would be a fiction. Under
+   prefers-reduced-motion the global rule freezes it and the ticking elapsed
+   time carries the signal on its own. ------------------------------------------- */
+.admin-job {
+  margin-top: var(--space-xs);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  font-size: var(--text-small);
+  color: var(--ink-secondary);
+  max-width: var(--measure);
+}
+
+.admin-job__bar {
+  flex: none;
+  position: relative;
+  align-self: center;
+  width: 4rem;
+  height: 2px;
+  overflow: hidden;
+  background: var(--rule);
+}
+
+.admin-job__bar::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: 40%;
+  background: var(--muted);
+  animation: admin-job-slide 1.8s ease-in-out infinite;
+}
+
+@keyframes admin-job-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* Without this the global reduced-motion rule runs the sweep once and leaves
+   the marker parked outside the track, so an active run would read as an empty
+   bar. Solid instead: same meaning, no movement. */
+@media (prefers-reduced-motion: reduce) {
+  .admin-job__bar::after {
+    animation: none;
+    width: 100%;
+  }
+}
+
+.admin-job--failed {
+  color: var(--ink-secondary);
+  border-left: 2px solid var(--rule-strong);
+  padding-left: var(--space-sm);
+}
+
+/* -- The action report ------------------------------------------------------------
+   Anchored to the viewport rather than the row, because the row an action was
+   taken on often stops existing once it succeeds. Flat, bordered, and in the
+   neutral palette: this is a receipt, not an alert, and it must not read as the
+   loudest thing on the page. --------------------------------------------------- */
+.admin-status {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+  padding: var(--space-sm) var(--space-md);
+  border-top: 1px solid var(--rule-strong);
+  background: var(--surface);
+}
+
+.admin-status__text {
+  font-size: var(--text-small);
+  color: var(--ink);
+  max-width: var(--measure);
+}
+
+.admin-status__text--error {
+  color: var(--state-not-met);
+}
+
+.admin-status__dismiss {
+  flex: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: var(--text-small);
+  color: var(--muted);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.admin-status__dismiss:hover {
+  color: var(--ink);
+}
+
+.btn--small {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.875rem;
+  font-size: var(--text-small);
+}
+
+@media (max-width: 720px) {
+  .admin-list__row {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-list__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+/* -- 404, and the render-failure page that borrows it ------------------------------------------------- */
+.not-found {
+  padding-block: var(--space-3xl);
+  display: grid;
+  gap: var(--space-md);
+  justify-items: start;
+}
+
+/* Only the error page has two ways out; the 404 has one and needs no row. */
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.not-found__id {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.not-found__detail {
+  max-width: 52ch;
+}
+
+/* -- The procedure page ------------------------------------------------------------------------------
+   A methods appendix, and styled as one: the call graph reads at a glance, and
+   every prompt is available in full underneath it but folded away, because the
+   researcher contract alone runs to a page and a half and unfolding all of it
+   by default would bury the graph it belongs to. */
+.callgraph {
+  margin: var(--space-md) 0 var(--space-xl);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.callgraph__step {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr) auto;
+  gap: var(--space-md);
+  align-items: baseline;
+  padding-block: var(--space-xs);
+  border-bottom: 1px solid var(--rule);
+}
+
+.callgraph__label {
+  font-weight: 560;
+  font-size: var(--text-small);
+}
+
+.callgraph__model {
+  font-size: var(--text-label);
+  color: var(--ink-secondary);
+}
+
+.callgraph__status {
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* A call that did not run is stated, not hidden — a pipeline that silently
+   omits its skipped stages reads as though it always runs in full. */
+.callgraph__step[data-status='skipped'] .callgraph__label,
+.callgraph__step[data-status='failed'] .callgraph__label {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.procedure-step {
+  border-bottom: 1px solid var(--rule);
+}
+
+.procedure-step > summary {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+  align-items: baseline;
+  padding-block: var(--space-sm);
+  cursor: pointer;
+  list-style: none;
+}
+
+.procedure-step > summary::-webkit-details-marker {
+  display: none;
+}
+
+.procedure-step > summary:hover {
+  background: var(--hover-wash);
+}
+
+.procedure-step__order {
+  font-size: var(--text-label);
+  color: var(--muted);
+}
+
+.procedure-step__name {
+  font-size: var(--text-small);
+  font-weight: 560;
+}
+
+.procedure-step__model {
+  font-size: var(--text-label);
+  color: var(--ink-secondary);
+}
+
+.procedure-step__body {
+  padding-bottom: var(--space-lg);
+}
+
+.procedure-step__meta {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-md);
+  font-size: var(--text-small);
+}
+
+.procedure-step__meta > div {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
+.procedure-step__meta dt {
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.procedure-step__meta dd {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+.procedure-step__meta ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+/* The parameter table: every {{name}} the prompts above refer to, and what
+   fills it. This is where the page says what is not reproduced, and why. */
+.procedure-step__params {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: var(--space-md);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: var(--text-small);
+}
+
+.procedure-step__params > div {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
+.procedure-step__params dt {
+  font-size: var(--text-label);
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+
+.procedure-step__params dd {
+  margin: 0;
+  color: var(--ink-secondary);
+  line-height: var(--leading-body);
+}
+
+.procedure-step__heading {
+  margin: var(--space-md) 0 var(--space-2xs);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* The prompt verbatim, wrapped rather than scrolled sideways: a reader is here
+   to read it, and a horizontal scrollbar on prose is a way of not being read. */
+.procedure-step__text {
+  margin: 0;
+  padding: var(--space-md);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
+  color: var(--ink-secondary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.procedure-step__text--code {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+}
+
+@media (max-width: 40rem) {
+  .callgraph__step,
+  .procedure-step__meta > div,
+  .procedure-step__params > div {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xs);
+  }
+}
